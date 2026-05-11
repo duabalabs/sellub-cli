@@ -1,0 +1,39 @@
+{
+  "name": "@duabalabs/sellub-cli",
+  "version": "0.1.0",
+  "description": "Command-line interface for Sellub: scaffold storefronts, manage channels, sync catalog from CSV, and run common operator workflows from the terminal.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/duabalabs/sellub-cli.git"
+  },
+  "homepage": "https://github.com/duabalabs/sellub-cli#readme",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "prepublishOnly": "npm run build"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "bin": {
+    "sellub": "dist/cli.js"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.4.0"
+  }
+}
